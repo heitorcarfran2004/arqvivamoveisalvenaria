@@ -570,17 +570,6 @@ a.ver-pg{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 5. ALGUNS DOS 100 (fotos recortadas das Fichas reais) ============ -->
-<section class="grade-bg">
-  <div class="wrap">
-    <div class="centro">
-      <span class="tag">Alguns dos projetos</span>
-      <h2>Da pia da cozinha <em>ao banco do jardim</em></h2>
-    </div>
-    <div class="galeria" id="galeria"></div>
-  </div>
-</section>
-
 <!-- ============ 6. BENEFÍCIOS ============ -->
 <section class="creme-2">
   <div class="wrap">
@@ -639,16 +628,14 @@ a.ver-pg{text-decoration:none}
         <li><span><b>PDF</b> pra abrir no celular, mostrar ao pedreiro ou imprimir</span></li>
       </ul>
       <div class="duas-pg">
-        <a class="ver-pg" href="img/paginas/001-f.webp" data-zoom="img/paginas/001-f.webp" data-legenda="Projeto 001 · Ficha Técnica">
+        <div class="ver-pg">
           <img src="img/carrossel/001-f.webp" width="760" height="507" alt="Ficha Técnica do projeto 001, pia de cozinha" loading="lazy">
           <span class="leg">Página 1 · Ficha Técnica</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Toque para ampliar</span>
-        </a>
-        <a class="ver-pg" href="img/paginas/001-e.webp" data-zoom="img/paginas/001-e.webp" data-legenda="Projeto 001 · Projeto e Execução">
+        </div>
+        <div class="ver-pg">
           <img src="img/carrossel/001-e.webp" width="760" height="507" alt="Projeto e Execução do projeto 001, pia de cozinha" loading="lazy">
           <span class="leg">Página 2 · Projeto e Execução</span>
-          <span class="toque"><svg class="ico"><use href="#i-lupa"/></svg>Toque para ampliar</span>
-        </a>
+        </div>
       </div>
       <h3 class="tit-lista">Os projetos, por cômodo</h3>
       <div class="lista-100" id="lista-100"></div>
@@ -828,9 +815,6 @@ a.ver-pg{text-decoration:none}
     ['Banheiro e lavanderia', 15, ['Bancada com cuba de apoio','Bancada com 2 cubas','Gabinete com portas','Nicho de box','Banco de box','Armário toalheiro','Bancada de lavabo','Tanque de lavar roupa','Lavanderia completa','Armário de lavanderia','Bancada da máquina','Prateleiras de lavanderia','Bancada com penteadeira','Nicho de limpeza','Bancada de canto']],
     ['Área externa', 15, ['Bancada gourmet com pia','Bancada gourmet em L','Banco de jardim','Mesa com bancos','Banco com floreira','Floreira','Canteiro de horta','Tanquinho de quintal','Banco em L','Armário de área de serviço','Bancada com cooktop','Balcão de bar externo','Armário de ferramentas','Casinha de cachorro','Banco de entrada com sapateira']]
   ];
-  document.getElementById('galeria').innerHTML = PRONTOS.map(function (p) {
-    return '<figure><img src="img/fotos/' + p[0] + '.webp" width="600" height="390" alt="' + p[1] + ' de alvenaria" loading="lazy"><figcaption><b>' + p[0] + '</b>' + p[1] + '</figcaption></figure>';
-  }).join('');
   document.getElementById('lista-100').innerHTML = LISTA.map(function (c, i) {
     return '<details' + (i === 0 ? ' open' : '') + '><summary>' + c[0] + ' <span>' + c[1] + ' projetos</span></summary><ul>' + c[2].map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></details>';
   }).join('');
