@@ -15,7 +15,7 @@ for (const ARQ of ['index.html', 'promo.html']) {
   const dup = Object.entries(ids).filter(([, v]) => v > 1); console.log('ids duplicados:', dup.length ? dup : 'nenhum');
   const usos = [...new Set([...sc.matchAll(/href="#(i-[a-z]+)"/g)].map(m => m[1]))], sym = [...sc.matchAll(/symbol id="(i-[a-z]+)"/g)].map(m => m[1]);
   const semIco = usos.filter(u => !sym.includes(u)); console.log('ícones sem symbol:', semIco.length ? semIco : 'nenhum');
-  const tr = h.split(/\r?\n/).map((l, i) => [i + 1, l]).filter(([, l]) => /TROCAR/.test(l) && !/O QUE TROCAR/.test(l));
+  const tr = h.split(/\r?\n/).map((l, i) => [i + 1, l]).filter(([, l]) => /TROCAR/.test(l) && true);
   console.log('marcadores TROCAR (inclusive em comentário):', tr.length ? '' : 'nenhum'); tr.forEach(([n, l]) => console.log('  linha ' + n + ': ' + l.trim().slice(0, 110)));
   console.log('links de checkout:', [...new Set(h.match(/https:\/\/pay\.wiapy\.com\/[A-Za-z0-9_-]+/g) || [])].join(' '));
   console.log('cashflow:', /cashflow\.mentoriaprocesso\.com\/t\/p\.js\?w=[0-9a-f-]{36}&o=[0-9a-f-]{36}/.test(h) ? 'ok' : (ARQ === 'index.html' ? 'FALTA' : '-'));
