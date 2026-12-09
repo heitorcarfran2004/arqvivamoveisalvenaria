@@ -5,7 +5,7 @@ for (const ARQ of ['index.html', 'promo.html']) {
   const h = fs.readFileSync(ARQ, 'utf8'), sc = h.replace(/<!--[\s\S]*?-->/g, '');
   console.log('\n== ' + ARQ);
   const refs = new Set();
-  for (const m of sc.matchAll(/(?:src|href|data-zoom)="((?:img|fonts)\/[^"]+)"/g)) refs.add(m[1]);
+  for (const m of sc.matchAll(/(?:src|href|data-zoom)="((?:img|fonts)\/[^"']+)"/g)) refs.add(m[1]);
   for (const m of sc.matchAll(/url\((fonts\/[^)]+)\)/g)) refs.add(m[1]);
   // imagens montadas pelo script (carrosséis e galeria)
   for (const m of sc.matchAll(/\['(\d{3})','/g)) ['carrossel/' + m[1] + '-f', 'carrossel/' + m[1] + '-e', 'fotos/' + m[1]].forEach(r => refs.add('img/' + r + '.webp'));
