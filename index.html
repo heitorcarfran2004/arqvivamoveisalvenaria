@@ -469,6 +469,11 @@ footer a{color:var(--ouro)}
   .passos{grid-template-columns:repeat(4,1fr)}
   .passo{flex-direction:column;align-items:flex-start;padding:20px}
 }
+/* ============ DEPOIMENTOS (prints reais do WhatsApp, 12/12), igual aos Pergolados ============ */
+.depo{background:#fff}
+.depo .marq{padding-top:14px}
+.marq .card-pg.dp{width:min(66vw,280px);border-radius:18px;padding:6px}
+.marq .card-pg.dp img{border-radius:13px}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.display="none"})})});</script>
 </head>
@@ -741,6 +746,16 @@ footer a{color:var(--ouro)}
   </div>
 </section>
 
+<!-- ============ 9b. DEPOIMENTOS (prints reais do WhatsApp, 12/12) ============ -->
+<section class="depo" id="depoimentos">
+  <div class="wrap centro">
+    <span class="tag">Quem já fez o seu</span>
+    <h2>Veja o que nossos <em>clientes estão dizendo</em></h2>
+    <p class="sub-sec">Mensagens reais de quem comprou. Arraste para o lado.</p>
+  </div>
+  <div class="marq" data-dir="1" data-depo="1" aria-label="Depoimentos de clientes no WhatsApp"><div class="trilho"></div></div>
+</section>
+
 <!-- ============ 10. PLANOS ============ -->
 <section class="creme-2" id="planos">
   <div class="wrap">
@@ -856,6 +871,7 @@ footer a{color:var(--ouro)}
 
 <script>
   // ============ DADOS: projetos com página pronta (fotos, carrosséis) e a lista dos 100 ============
+  var DEPOS = [['1',1066],['2',1066],['3',1066],['4',1066],['5',1066],['6',1066],['7',1066],['8',1066]];
   var PRONTOS = [['001','Pia de cozinha'],['002','Guarda-roupa'],['003','Cama de casal'],['004','Paneleiro com micro-ondas'],
     ['056','Sofá reto'],['058','Rack de sala'],['064','Home office'],['065','Estante de livros'],['071','Bancada de banheiro'],
     ['073','Gabinete de banheiro'],['078','Tanque de lavar roupa'],['079','Lavanderia completa'],['086','Bancada gourmet'],['088','Banco de jardim']];
@@ -875,7 +891,9 @@ footer a{color:var(--ouro)}
     var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.marq').forEach(function (m) {
       var tr = m.querySelector('.trilho'), dir = +m.dataset.dir, pag = m.dataset.pag;
-      var html = PRONTOS.map(function (p) {
+      var html = m.dataset.depo ? DEPOS.map(function (d) {
+        return '<div class="card-pg dp"><img src="img/depoimentos/depo-' + d[0] + '.webp" width="600" height="' + d[1] + '" alt="Depoimento de cliente no WhatsApp ' + d[0] + '" loading="lazy" draggable="false"></div>';
+      }).join('') : PRONTOS.map(function (p) {
         return '<div class="card-pg"><img src="img/carrossel/' + p[0] + '-' + pag + '.webp" width="760" height="507" alt="' + (pag === 'f' ? 'Ficha Técnica' : 'Projeto e Execução') + ' do projeto ' + p[0] + ', ' + p[1] + '" loading="lazy" draggable="false"></div>';
       }).join('');
       tr.innerHTML = html + html; // duas voltas: dá a ilusão de infinito
